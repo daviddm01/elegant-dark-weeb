@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elegant Dark Weeb · Demo de estilo</title>
+
+  <link rel="stylesheet" href="base.css">
+  <script type="module">
+    import { flipFace } from './card-flip.js';
+    document.querySelectorAll('[data-flip]').forEach(card => {
+      const parent = card.parentNode, next = card.nextSibling;
+      parent.insertBefore(flipFace(card, { title: card.dataset.flip, cta: 'Ver detalle' }), next);
+    });
+  </script>
+</head>
+<body>
+  <div class="site-embers" aria-hidden="true">
+    <i class="ember" style="--x:8%; --delay:-2s; --dur:11s"></i>
+    <i class="ember" style="--x:22%; --delay:-8s; --dur:15s"></i>
+    <i class="ember" style="--x:41%; --delay:-0s; --dur:16s"></i>
+    <i class="ember" style="--x:58%; --delay:-6s; --dur:20s"></i>
+    <i class="ember" style="--x:74%; --delay:-12s; --dur:14s"></i>
+    <i class="ember" style="--x:92%; --delay:-4s; --dur:15s"></i>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="wordmark" href="#"><span class="mark" aria-hidden="true"></span><strong>Elegant Dark</strong></a>
+      <nav id="sections" aria-label="Secciones">
+        <div class="nav-group"><p>Catálogo</p>
+          <a href="#"><i class="glyph glyph-items"></i>Objetos</a>
+          <a href="#"><i class="glyph glyph-maps"></i>Mapas</a>
+          <a href="#" aria-current="page"><i class="glyph glyph-tier-list"></i>Tier List</a>
+        </div>
+      </nav>
+    </aside>
+    <div class="stage">
+      <header class="topbar"><div class="topbar-inner">
+        <span></span>
+        <form id="search-form" role="search"><i class="search-icon"></i><input id="search" type="search" placeholder="Busca misiones, objetos, mapas o recetas…"><kbd class="search-shortcut">/</kbd></form>
+      </div></header>
+      <main class="workspace" id="content">
+        <h1 class="page-title">Tier List</h1>
+        <nav class="tier-tabs" aria-label="Categorías">
+          <a href="#" aria-current="page">Armas</a><a href="#">Equipamiento</a><a href="#">Calibres</a>
+        </nav>
+
+        <h2 class="tier-view-title">Botones y precio</h2>
+        <p class="actions">
+          <a class="action primary" href="#">Acción primaria</a>
+          <a class="action" href="#">Secundaria</a>
+          <a class="action quiet" href="#">Silenciosa</a>
+          <span class="price-amount">22.997 ₽</span>
+        </p>
+
+        <h2 class="tier-view-title">Tarjetas de inicio</h2>
+        <div class="home-grid">
+          <a class="home-card" href="#" data-flip="Misiones"><span class="home-icon"><i class="glyph glyph-items"></i></span><strong>Misiones</strong><span class="home-description">Árbol, objetivos y recompensas.</span></a>
+          <a class="home-card" href="#" data-flip="Mapas"><span class="home-icon"><i class="glyph glyph-maps"></i></span><strong>Mapas</strong><span class="home-description">Extracciones, llaves y jefes.</span></a>
+          <a class="home-card" href="#" data-flip="Objetos"><span class="home-icon"><i class="glyph glyph-items"></i></span><strong>Objetos</strong><span class="home-description">Catálogo con precios.</span></a>
+        </div>
+
+        <h2 class="tier-view-title">Banda de tier y calibres</h2>
+        <div class="tier-board">
+          <div class="tier-band">
+            <span class="tier-rank" data-rank="S">S</span>
+            <ul class="tier-entries"><li><a class="record" href="#"><strong>Fusil M4A1</strong></a></li><li><a class="record" href="#"><strong>Fusil MDR</strong></a></li></ul>
+          </div>
+          <div class="tier-band"><span class="tier-rank" data-rank="A">A</span><ul class="tier-entries"><li><a class="record" href="#"><strong>SA-58</strong></a></li></ul></div>
+          <div class="tier-band"><span class="tier-rank" data-rank="B">B</span><ul class="tier-entries"><li><a class="record" href="#"><strong>AKM</strong></a></li></ul></div>
+          <div class="tier-band"><span class="tier-rank" data-rank="D">D</span><ul class="tier-entries"><li><a class="record" href="#"><strong>Mosin</strong></a></li></ul></div>
+        </div>
+        <ul class="tier-caliber-list" style="margin-top:1rem">
+          <li><a href="#" aria-current="page"><span class="tier-rank" data-rank="S">S</span><span class="tier-caliber-image"></span><strong>7.62 × 51 mm</strong><small>4 municiones</small></a></li>
+          <li><a href="#"><span class="tier-rank" data-rank="A">A</span><span class="tier-caliber-image"></span><strong>5.56 × 45 mm</strong><small>3 municiones</small></a></li>
+        </ul>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
